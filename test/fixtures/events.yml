@@ -1,0 +1,13 @@
+one:
+  title: Event One
+  date: 2026-05-04 12:41:04
+  image: https://example.com/one.jpg
+  description: Event one description
+  external_id: ext_1
+
+two:
+  title: Event Two
+  date: 2026-05-04 12:41:04
+  image: https://example.com/two.jpg
+  description: Event two description
+  external_id: ext_2

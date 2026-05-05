@@ -1,0 +1,9 @@
+one:
+  event_id: "1"
+  upvotes: 2
+  downvotes: 1
+
+two:
+  event_id: "2"
+  upvotes: 1
+  downvotes: 3

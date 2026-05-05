@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Billetto Event Voting</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header class="app-header">
+      <div class="container">
+        <h1 class="brand">Billetto Event Voting</h1>
+        <div class="auth-status">
+          <% if user_signed_in? %>
+            <span>Signed in as <%= current_user.id %></span>
+            <%= button_to "Logout", logout_path, method: :delete, class: "nav-btn" %>
+          <% else %>
+            <span>Guest user</span>
+            <%= link_to "Login", login_path, class: "nav-link" %>
+          <% end %>
+        </div>
+      </div>
+    </header>
+    <main class="container">
+      <% if flash[:notice].present? %>
+        <p class="flash flash-notice"><%= flash[:notice] %></p>
+      <% end %>
+      <% if flash[:alert].present? %>
+        <p class="flash flash-alert"><%= flash[:alert] %></p>
+      <% end %>
+      <%= yield %>
+    </main>
+  </body>
+</html>

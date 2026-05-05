@@ -1,0 +1,42 @@
+<section class="events">
+  <div class="events-toolbar">
+    <% if user_signed_in? %>
+      <%= button_to "Sync events from Billetto", sync_events_path, method: :post, class: "vote-btn" %>
+    <% else %>
+      <%= link_to "Login to sync and vote", login_path, class: "nav-link" %>
+    <% end %>
+  </div>
+
+  <% if @events.empty? %>
+    <p class="empty-state">No events available.</p>
+  <% end %>
+
+  <% @events.each do |event| %>
+    <% vote = @vote_counts[event.id.to_s] %>
+    <article class="event-card">
+      <% if event.image.present? %>
+        <img class="event-image" src="<%= event.image %>" alt="<%= event.title %>">
+      <% end %>
+
+      <div class="event-content">
+        <h2 class="event-title"><%= event.title %></h2>
+        <p class="event-date"><%= event.date&.strftime("%d %b %Y %H:%M") %></p>
+        <p class="event-description"><%= truncate(event.description.to_s, length: 240) %></p>
+
+        <div class="vote-meta">
+          <span>👍 <%= vote&.upvotes || 0 %></span>
+          <span>👎 <%= vote&.downvotes || 0 %></span>
+        </div>
+
+        <% if user_signed_in? %>
+          <div class="vote-actions">
+            <%= button_to "Upvote", upvote_event_path(event), method: :post, class: "vote-btn" %>
+            <%= button_to "Downvote", downvote_event_path(event), method: :post, class: "vote-btn vote-btn-secondary" %>
+          </div>
+        <% else %>
+          <p class="auth-hint">Sign in to vote.</p>
+        <% end %>
+      </div>
+    </article>
+  <% end %>
+</section>
