@@ -62,7 +62,7 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "rails_event_store", "~> 2.18"
+gem "rails_event_store", "~> 2.19"
 
 gem "sidekiq", "~> 8.1"
 
